@@ -1,0 +1,172 @@
+{
+  "analysis_timestamp": "2026-07-18T11:04:12.017111",
+  "n_total_samples": 239624,
+  "barrier_column": "transition_barrier_to_A3_kT",
+  "module1_single_correlation": {
+    "hydrophobic_fraction": {
+      "name": "疏水残基占比",
+      "pearson_r": -0.2607532241568588,
+      "spearman_rho": -0.08751328013571251,
+      "partial_r_size_controlled": -0.23979474769143042,
+      "n_samples": 239624
+    },
+    "aromatic_fraction": {
+      "name": "芳香残基占比",
+      "pearson_r": -0.19600918066282524,
+      "spearman_rho": -0.10986810477676198,
+      "partial_r_size_controlled": -0.15993655985615918,
+      "n_samples": 239624
+    },
+    "hbond_backbone_density": {
+      "name": "主链氢键密度",
+      "pearson_r": -0.2717705611995112,
+      "spearman_rho": -0.14055093933067647,
+      "partial_r_size_controlled": -0.22997640216375875,
+      "n_samples": 239624
+    },
+    "disulfide_density": {
+      "name": "二硫键密度",
+      "pearson_r": 0.058818563012528934,
+      "spearman_rho": 0.0668430989301435,
+      "partial_r_size_controlled": 0.1157072134291034,
+      "n_samples": 239624
+    },
+    "atom_packing_norm": {
+      "name": "堆积密度μ",
+      "pearson_r": -0.2284446955079161,
+      "spearman_rho": -0.19596868454617922,
+      "partial_r_size_controlled": -0.20414909775161183,
+      "n_samples": 239624
+    },
+    "atom_geo_order_raw": {
+      "name": "几何有序度Δ",
+      "pearson_r": -0.1494479992686538,
+      "spearman_rho": -0.10871429891835323,
+      "partial_r_size_controlled": -0.15769005015711002,
+      "n_samples": 239624
+    },
+    "atom_bond_tension_median_norm": {
+      "name": "键能张力τ",
+      "pearson_r": 0.0257864514591216,
+      "spearman_rho": -0.0018457461443136254,
+      "partial_r_size_controlled": 0.05782032370955814,
+      "n_samples": 239624
+    }
+  },
+  "size_correlation": {
+    "pearson_log": 0.33353633831409074,
+    "spearman_raw": 0.41414803713420917
+  },
+  "module2_multivariate": {
+    "model_spec": "OLS with intercept",
+    "r2_full_model": 0.19691023733379154,
+    "intercept_kT": 2.874300120342098,
+    "n_features": 8,
+    "n_samples": 239624,
+    "feature_labels": [
+      "疏水残基占比",
+      "芳香残基占比",
+      "主链氢键密度",
+      "二硫键密度",
+      "堆积密度μ",
+      "几何有序度Δ",
+      "键能张力τ",
+      "log残基数"
+    ],
+    "raw_coefficients": [
+      -1.9783697709284749,
+      -2.556675392465878,
+      -0.06120605868500206,
+      17.50548215634571,
+      -0.8827969195755716,
+      -2.8005710140673217,
+      0.24866690548915957,
+      1.302861392484395
+    ],
+    "standardized_beta": [
+      -0.10746805913150557,
+      -0.05333299847217707,
+      -0.018361394699820843,
+      0.07764718399686175,
+      -0.1408563891300604,
+      -0.0834264543948191,
+      0.03515896247017601,
+      0.30978399170711096
+    ],
+    "vif": {
+      "疏水残基占比": 3.0876613338107934,
+      "芳香残基占比": 1.4157021259280926,
+      "主链氢键密度": 3.359741663464479,
+      "二硫键密度": 1.0802603855002553,
+      "堆积密度μ": 1.1519305298333893,
+      "几何有序度Δ": 1.2760933082425896,
+      "键能张力τ": 1.0190371705623584,
+      "log残基数": 1.079046513680542
+    },
+    "ablation": {
+      "疏水残基占比": {
+        "r2_removed": 0.1931697417013779,
+        "delta_r2": 0.003740495632413632
+      },
+      "芳香残基占比": {
+        "r2_removed": 0.1949010514507311,
+        "delta_r2": 0.002009185883060427
+      },
+      "主链氢键密度": {
+        "r2_removed": 0.19680989009013627,
+        "delta_r2": 0.00010034724365526326
+      },
+      "二硫键密度": {
+        "r2_removed": 0.19132909665368603,
+        "delta_r2": 0.005581140680105512
+      },
+      "堆积密度μ": {
+        "r2_removed": 0.17968652301693266,
+        "delta_r2": 0.017223714316858874
+      },
+      "几何有序度Δ": {
+        "r2_removed": 0.19145611164569765,
+        "delta_r2": 0.0054541256880938915
+      },
+      "键能张力τ": {
+        "r2_removed": 0.19569717791094754,
+        "delta_r2": 0.0012130594228439984
+      },
+      "log残基数": {
+        "r2_removed": 0.10797419954366694,
+        "delta_r2": 0.0889360377901246
+      }
+    }
+  },
+  "module3_xray_only": {
+    "hydrophobic_fraction": -0.02101354995875564,
+    "aromatic_fraction": -0.010906496170837722,
+    "hbond_backbone_density": -0.05551124926666194,
+    "disulfide_density": 0.08224126594577463,
+    "atom_packing_norm": -0.08149223196115934,
+    "atom_geo_order_raw": -0.11309558683577327,
+    "atom_bond_tension_median_norm": 0.0015576331323178508
+  },
+  "module3_nmr_only": {
+    "hydrophobic_fraction": -0.019455695092920628,
+    "aromatic_fraction": 0.03478347834507351,
+    "hbond_backbone_density": -0.0006397228238845826,
+    "disulfide_density": 0.17975898183042316,
+    "atom_packing_norm": -0.03117464394274782,
+    "atom_geo_order_raw": -0.12359020265663284,
+    "atom_bond_tension_median_norm": 0.10840337523669336
+  },
+  "module4_family_eta2": 0.025545441330129398,
+  "family_means": {
+    "antibody_immune": 1.6774746982981297,
+    "chaperone": 1.9297909819041439,
+    "signaling": 2.0920230372777366,
+    "enzyme": 2.130294926546189,
+    "viral_protein": 2.3304102649809897,
+    "transport_protein": 2.371109796450318,
+    "structural_protein": 2.3963716387367913,
+    "nucleic_acid_binding": 2.4510408651021116,
+    "membrane_protein": 2.9062578773238172,
+    "toxin_defense": 3.483361882002914
+  }
+}
