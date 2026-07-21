@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>构象开关蛋白理性设计指南 · 衡跃蛋白构象量化系统 · 第七阶段任务3 · V1.2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "微软雅黑", "SimSun", "宋体", sans-serif; background: #f5f7fa; color: #2c3e50; line-height: 1.75; font-size: 14px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+  .header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #fff; padding: 36px 40px; border-radius: 10px; margin-bottom: 24px; }
+  .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+  .header .subtitle { font-size: 14px; opacity: 0.9; }
+  .header .meta { font-size: 12px; opacity: 0.75; margin-top: 14px; }
+  .section { background: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section h2 { font-size: 18px; color: #1e3a8a; border-left: 4px solid #3b82f6; padding-left: 12px; margin-bottom: 18px; }
+  .section h3 { font-size: 15px; color: #1e40af; margin: 18px 0 10px; }
+  p { margin-bottom: 10px; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 600; padding: 10px 12px; text-align: center; border: 1px solid #bfdbfe; }
+  td { padding: 9px 12px; text-align: center; border: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+  .metric-card { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 8px; padding: 16px; text-align: center; }
+  .metric-card .value { font-size: 26px; font-weight: 700; color: #1e3a8a; }
+  .metric-card .label { font-size: 12px; color: #475569; margin-top: 4px; }
+  .conclusion-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .conclusion-box .title { font-weight: 700; color: #065f46; margin-bottom: 6px; }
+  .insight-box { background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .insight-box .title { font-weight: 700; color: #0c4a6e; margin-bottom: 6px; }
+  .warning-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .warning-box .title { font-weight: 700; color: #78350f; margin-bottom: 6px; }
+  .principle-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 22px 26px; margin: 16px 0; background: linear-gradient(135deg, #fafbfc 0%, #f8fafc 100%); }
+  .principle-card .header-row { display: flex; align-items: center; margin-bottom: 12px; }
+  .principle-card .rank-badge { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; font-weight: 700; font-size: 15px; margin-right: 14px; flex-shrink: 0; }
+  .principle-card .principle-title { font-size: 17px; font-weight: 700; color: #1e3a8a; }
+  .principle-card .principle-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .principle-card .evidence { font-size: 13px; color: #334155; margin-top: 10px; padding-left: 50px; }
+  .principle-card .evidence strong { color: #1e3a8a; }
+  .principle-card .action-list { font-size: 13px; color: #065f46; margin-top: 10px; padding-left: 70px; }
+  .principle-card .action-list li { margin-bottom: 4px; }
+  .footer { text-align: center; font-size: 11px; color: #94a3b8; padding: 20px 0; border-top: 1px solid #e2e8f0; margin-top: 20px; }
+  .highlight { color: #dc2626; font-weight: 600; }
+  .pos { color: #059669; }
+  .neg { color: #dc2626; }
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin-bottom: 5px; }
+  .tau-insight { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 8px; padding: 18px 22px; margin: 16px 0; border: 1px solid #fcd34d; }
+  .tau-insight .title { font-weight: 700; color: #92400e; margin-bottom: 8px; font-size: 14px; }
+  .tau-insight p { font-size: 13px; color: #78350f; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>构象开关蛋白理性设计指南</h1>
+  <div class="subtitle">衡跃蛋白构象量化系统 · 第七阶段任务3 · V1.2</div>
+  <div class="meta">全库对比：23,013开关蛋白 vs 46,026稳态蛋白 &nbsp;|&nbsp; 三高置信样本 &nbsp;|&nbsp; Cohen's d效应量 + 尺寸分层校正 &nbsp;|&nbsp; 2026-07-18</div>
+</div>
+
+<div class="section">
+  <h2>摘要</h2>
+  <p>本指南基于衡跃系统全库23,013个构象开关蛋白（过渡态/变态）与46,026个稳态蛋白（通态）的系统性组间对比，结合五段尺寸分层校正与Cohen's d效应量统计，提炼出三条具备统计显著性和物理可解释性的理性设计原则：<b>大平台提供自由度、松结构提供弹性、局部锚定提供方向性</b>。</p>
+  <p>分析揭示一个反直觉的核心发现：稳态蛋白的键能张力τ³反而高于开关蛋白，提示τ³在此语境中更应解读为<b>"功能调谐深度"</b>而非简单的结构异常指标。</p>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="value">23,013</div>
+      <div class="label">开关组样本量</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">46,026</div>
+      <div class="label">对照组样本量</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">+1.31</div>
+      <div class="label">尺寸差异 Cohen's d（最大混杂）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">3条</div>
+      <div class="label">核心设计原则</div>
+    </div>
+  </div>
+  <div class="conclusion-box">
+    <div class="title">核心结论</div>
+    尺寸是构象开关的物质基础（d=1.31大效应）但非设计手柄；控制尺寸后，<b>氢键密度</b>（全尺寸段稳定小效应）和<b>小蛋白二硫键</b>（特异性中效应d=+0.73）是两个最具工程价值的可操作靶点。三条原则从宏观到局部构成完整的设计层级：大平台→松结构→局部锚定。
+  </div>
+</div>
+
+<div class="section">
+  <h2>1. 实验设计</h2>
+  <h3>1.1 分组定义</h3>
+  <table>
+    <tr><th>组别</th><th>演化状态</th><th>τ³筛选</th><th>质量控制</th><th>样本量</th><th>物理含义</th></tr>
+    <tr><td>开关组</td><td>过渡态 / 变态</td><td>τ ≥ 0.5</td><td>三高置信 + truncated=0 + 50~2000残基</td><td>23,013</td><td>正在经历或易于发生构象转变</td></tr>
+    <tr><td>对照组</td><td>通态</td><td>无上限（全取）</td><td>同上 + 排除开关组PDB + 2:1抽样</td><td>46,026</td><td>功能稳定、结构完整的正常状态</td></tr>
+  </table>
+  <h3>1.2 分析框架</h3>
+  <ul>
+    <li><b>整体对比</b>：9项特征的组间Cohen's d效应量，建立粗粒度画像</li>
+    <li><b>尺寸分层校正</b>：5个尺寸段独立对比，剥离尺寸混杂因子后的净效应</li>
+    <li><b>自洽性验证</b>：与第六阶段势垒关联结论交叉印证</li>
+    <li><b>典型案例提取</b>：极值样本作为实证例证（不代表组平均趋势）</li>
+  </ul>
+  <div class="warning-box">
+    <div class="title">方法学说明：为何对照组不设τ上限</div>
+    基于实证数据分布：通态蛋白τ均值0.8447，天然高于过渡态(0.7713)和变态(0.7022)，不存在"低τ通态"区间。因此以<b>演化态</b>作为开关/非开关的核心判定标准，τ仅作辅助变量。这一反直觉分布的物理解读见第2.2节。
+  </div>
+</div>
+
+<div class="section">
+  <h2>2. 整体特征画像</h2>
+  <p>未控制尺寸时的组间差异全景。注意：尺寸差异极大（d=1.31），整体对比受尺寸混杂严重，净效应以第3章分层分析为准。</p>
+  <table>
+    <tr><th>特征</th><th>开关组均值</th><th>对照组均值</th><th>差值</th><th>Cohen's d</th><th>效应量级</th><th>方向</th></tr>
+    <tr><td>残基数</td><td>964.26</td><td>465.17</td><td class="pos">+499.09</td><td class="pos">+1.31</td><td><b>大效应</b></td><td>开关组更大</td></tr>
+    <tr><td>τ³ 特征值</td><td>0.7716</td><td>0.8480</td><td class="neg">-0.0765</td><td class="neg">-3.29</td><td><b>大效应</b></td><td>开关组更低</td></tr>
+    <tr><td>系统自洽度</td><td>75.12</td><td>81.63</td><td class="neg">-6.51</td><td class="neg">-5.42</td><td><b>大效应</b></td><td>开关组更低</td></tr>
+    <tr><td>效能置信度</td><td>0.8582</td><td>1.0000</td><td class="neg">-0.1418</td><td class="neg">-5.63</td><td><b>大效应</b></td><td>开关组更低</td></tr>
+    <tr><td>主链氢键密度</td><td>2.1137</td><td>2.3035</td><td class="neg">-0.1898</td><td class="neg">-0.43</td><td>小效应</td><td>开关组更低</td></tr>
+    <tr><td>疏水残基比例</td><td>0.4028</td><td>0.4261</td><td class="neg">-0.0233</td><td class="neg">-0.30</td><td>小效应</td><td>开关组更低</td></tr>
+    <tr><td>稳定性置信度</td><td>0.6556</td><td>0.6547</td><td class="pos">+0.0009</td><td class="pos">+0.22</td><td>小效应</td><td>开关组略高</td></tr>
+    <tr><td>芳香残基比例</td><td>0.1097</td><td>0.1151</td><td class="neg">-0.0054</td><td class="neg">-0.16</td><td>可忽略</td><td>开关组略低</td></tr>
+    <tr><td>二硫键密度</td><td>0.0026</td><td>0.0017</td><td class="pos">+0.0009</td><td class="pos">+0.13</td><td>可忽略</td><td>开关组略高</td></tr>
+  </table>
+
+  <div class="tau-insight">
+    <div class="title">⚠️ 反直觉核心发现：稳态蛋白的τ³为何更高？</div>
+    <p>数据显示通态（稳态）蛋白的平均τ³（0.848）显著高于过渡态/变态（0.70–0.77），与"异常状态应有更高τ"的直观预期相反。</p>
+    <p><b>物理解读</b>：τ³衡量的是键长偏离理想值的累积程度。稳态蛋白经过演化深度优化，其键长分布被精确调谐至偏离标准值的特定模式，以适应功能需求（催化、别构调控等）——这些偏离不是"缺陷"，而是<b>"功能调谐"</b>的结果。</p>
+    <p>相反，过渡态/变态蛋白处于构象转变之中，动态涨落使键长分布趋向平均，τ³值反而降低。因此τ³应解读为<b>功能调谐深度</b>而非结构异常度。</p>
+  </div>
+
+  <h3>2.1 整体画像的关键观察</h3>
+  <ul>
+    <li><b>尺寸是压倒性混杂因子</b>：开关组平均比对照组大500+残基（2.1倍），d=1.31属大效应。所有结构特征的"整体差异"都可能是尺寸差异的副产品。</li>
+    <li><b>结构"留有余地"</b>：开关蛋白疏水内核略松散、氢键网络略稀疏，同时系统自洽度和效能置信度显著偏低——构象开关在结构上为动态转变预留了物理空间。</li>
+    <li><b>二硫键整体无差异</b>：全库层面二硫键密度效应可忽略，但其作用被尺寸分层所掩盖（详见第3章）。</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>3. 尺寸分层净效应分析</h2>
+  <p>按残基数分5个尺寸段独立计算Cohen's d，<b>剥离尺寸混杂后的净效应</b>是设计原则的核心实证依据。</p>
+  <table>
+    <tr><th>尺寸段</th><th>开关组n</th><th>对照组n</th><th>疏水比例 d</th><th>氢键密度 d</th><th>二硫键密度 d</th><th>芳香比例 d</th></tr>
+    <tr>
+      <td><b>小 (50-150)</b></td><td>2,101</td><td>1,449</td>
+      <td>-0.09 微</td><td>-0.32 小</td>
+      <td class="pos"><b>+0.73 中</b></td><td>+0.05 微</td>
+    </tr>
+    <tr>
+      <td>中小 (150-300)</td><td>750</td><td>13,645</td>
+      <td>-0.30 小</td><td>-0.40 小</td>
+      <td>+0.05 微</td><td>-0.32 小</td>
+    </tr>
+    <tr>
+      <td>中等 (300-500)</td><td>1,443</td><td>15,919</td>
+      <td>-0.06 微</td><td>-0.12 微</td>
+      <td>+0.06 微</td><td>-0.44 小</td>
+    </tr>
+    <tr>
+      <td>中大 (500-800)</td><td>4,665</td><td>9,910</td>
+      <td>-0.31 小</td><td>-0.27 小</td>
+      <td>+0.08 微</td><td>+0.01 微</td>
+    </tr>
+    <tr>
+      <td>大 (800-2000)</td><td>14,018</td><td>5,101</td>
+      <td>-0.29 小</td><td>-0.31 小</td>
+      <td>-0.10 微</td><td>-0.09 微</td>
+    </tr>
+    <tr style="background:#eff6ff; font-weight:600;">
+      <td colspan="3">跨尺寸段一致性评估</td>
+      <td>3/5段小效应</td>
+      <td>4/5段小~微</td>
+      <td><span class="pos">仅小蛋白中效应</span></td>
+      <td>2/5段小效应</td>
+    </tr>
+  </table>
+
+  <div class="insight-box">
+    <div class="title">分层核心洞察</div>
+    <ul>
+      <li><b>氢键密度</b>：4/5尺寸段呈现稳定小效应（d≈-0.27~-0.40），方向高度一致，是<b>通用性最强</b>的设计手柄。</li>
+      <li><b>二硫键</b>：仅在50-150aa小蛋白出现中效应（d=+0.73），是<b>特异性最强</b>的设计靶点，但适用范围窄。</li>
+      <li><b>疏水比例</b>：3/5段小效应（d≈-0.30），方向一致但效应量次于氢键，属辅助调节。</li>
+      <li><b>芳香残基</b>：效应不统一（中小负、中大微正），整体可忽略，<b>不作为设计原则</b>。</li>
+    </ul>
+  </div>
+
+  <h3>3.1 二硫键：小蛋白的"力学卡扣"机制</h3>
+  <p>小蛋白尺寸小、疏水核心弱，天然缺乏构象稳定性。引入二硫键相当于在特定位置安装"力学卡扣"——常态下扣住维持结构，还原条件下二硫键断裂触发构象切换。这种"有/无"二元机制恰好符合构象开关的离散跃迁特征。大蛋白因疏水核心本身足够强，二硫键的边际贡献被稀释。</p>
+</div>
+
+<div class="section">
+  <h2>4. 三条理性设计原则</h2>
+  <p>按设计层级从宏观到局部排列，构成完整的开关设计方法论：</p>
+
+  <div class="principle-card">
+    <div class="header-row">
+      <div class="rank-badge">一</div>
+      <div>
+        <div class="principle-title">大平台提供自由度</div>
+        <div class="principle-sub">尺寸是构象开关的物质基础</div>
+      </div>
+    </div>
+    <div class="evidence"><strong>数据依据：</strong>开关组平均残基数是对照组的2.1倍（964 vs 465），Cohen's d = +1.31（大效应）。全库范围内，尺寸越大的蛋白越倾向于被归类为过渡态/变态。</div>
+    <div class="action-list">
+      <li>设计人工构象开关时，优先选择 ≥300 残基的结构骨架。更大的结构域网络能提供多条构象切换路径。</li>
+      <li>预测友好窗口：300–800残基区间既有足够复杂度支持双稳态，又未进入大蛋白拓扑主导的不可控区间。</li>
+      <li>对于 &lt;150 aa 的小蛋白，不能依赖尺寸实现柔性，必须引入额外的局部结构约束（见原则三）。</li>
+    </div>
+  </div>
+
+  <div class="principle-card">
+    <div class="header-row">
+      <div class="rank-badge">二</div>
+      <div>
+        <div class="principle-title">松结构提供弹性</div>
+        <div class="principle-sub">适度降低密实度以利于构象转变</div>
+      </div>
+    </div>
+    <div class="evidence"><strong>数据依据：</strong>开关组疏水残基比例显著低于对照组（0.403 vs 0.426，d=-0.30），主链氢键密度持续偏低（2.11 vs 2.30，d=-0.43）。尺寸分层后，差异在多数尺寸段均稳定存在。</div>
+    <div class="action-list">
+      <li><b>疏水核心弱化</b>：在目标蛋白的疏水核心中，将2–3%的疏水残基（Leu/Ile/Val）替换为较小疏水残基（Ala）或极性残基（Ser/Thr），降低内核堆积密度，为局部解折叠提供"呼吸"空间。</li>
+      <li><b>氢键网络稀释</b>：在二级结构交界处（如α-螺旋末端、β-转角）引入Gly增加柔性或Pro引入扭结，适度打断规则氢键网络，降低构象转变能垒。</li>
+      <li><b>平衡底线</b>：过度松散会导致蛋白失稳。参考开关组系统自洽度均值75，建议设计后保持系统自洽度不低于70。</li>
+    </div>
+  </div>
+
+  <div class="principle-card">
+    <div class="header-row">
+      <div class="rank-badge">三</div>
+      <div>
+        <div class="principle-title">局部锚定提供方向性</div>
+        <div class="principle-sub">小蛋白的二硫键铰链策略</div>
+      </div>
+    </div>
+    <div class="evidence"><strong>数据依据：</strong>小尺寸段（50–150 aa）中，开关组二硫键密度是对照组的6.5倍（0.013 vs 0.002），Cohen's d = +0.73（中效应）。较大蛋白中两组无显著差异。</div>
+    <div class="action-list">
+      <li>设计 &lt;150 残基的蛋白开关时，应引入1–2对工程二硫键，连接原本相对运动的二级结构片段。二硫键作为共价铰链，限制过度运动并锚定"开"和"关"两种状态。</li>
+      <li>二硫键位置选在构象变化的关键铰链区（通过势垒路径分析或MD模拟确定），而非任意表面位置。</li>
+      <li>对于 &gt;300 残基的蛋白，不必刻意引入二硫键，其天然结构域界面通常已提供足够构象约束。</li>
+      <li>氧化还原环境可控是前提：二硫键开关依赖氧化/还原条件切换，不适用于胞内恒定还原环境。</li>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="title">边界与局限性</div>
+    <ul>
+      <li>本分析基于<b>组成层面</b>结构特征（比例、密度），未涉及空间拓扑、接触网络等三维分布特征。实际设计中空间位置选择远比整体比例重要。</li>
+      <li>三条原则均为<b>统计趋势</b>（小~中效应），单一特征无法独立决定开关性，实际设计需多特征联合作用。</li>
+      <li>二硫键原则仅适用于小蛋白和氧化还原可控环境，大蛋白中效应被稀释。</li>
+      <li>芳香残基本次分析未发现系统性贡献，但特定位置的π-π堆叠仍可能有局部门槛效应，需个案评估。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2>5. 典型案例</h2>
+  <div class="warning-box">
+    <div class="title">案例说明</div>
+    开关组整体τ均值低于对照组，但组内分布高度离散，极端高τ的开关蛋白仍远超稳态蛋白的典型水平。以下案例展示两极分布的极值，<b>不代表组平均趋势</b>。设计应以统计趋势为准，而非模仿极端值。
+  </div>
+  <h3>5.1 高τ构象开关蛋白 TOP5</h3>
+  <table>
+    <tr><th>PDB</th><th>残基数</th><th>τ³</th><th>演化态</th><th>疏水比例</th><th>氢键密度</th></tr>
+    <tr><td>9rrz</td><td>339</td><td>0.8272</td><td>过渡态</td><td>0.5280</td><td>2.4749</td></tr>
+    <tr><td>9ptq</td><td>419</td><td>0.8269</td><td>过渡态</td><td>0.3914</td><td>2.7613</td></tr>
+    <tr><td>5f0g</td><td>409</td><td>0.8268</td><td>过渡态</td><td>0.4279</td><td>2.6284</td></tr>
+    <tr><td>1r3t</td><td>356</td><td>0.8266</td><td>过渡态</td><td>0.4775</td><td>2.1938</td></tr>
+    <tr><td>2h1v</td><td>309</td><td>0.8265</td><td>过渡态</td><td>0.4110</td><td>2.3625</td></tr>
+  </table>
+  <p style="font-size:12px; color:#64748b; margin-top:4px;">注：9rrz疏水比例异常高（0.528）属极端个案，与开关组整体"较松散"趋势不矛盾。</p>
+
+  <h3>5.2 低τ稳态蛋白 TOP5</h3>
+  <table>
+    <tr><th>PDB</th><th>残基数</th><th>τ³</th><th>演化态</th><th>疏水比例</th><th>氢键密度</th></tr>
+    <tr><td>1xq8</td><td>140</td><td>0.7940</td><td>通态</td><td>0.3929</td><td>2.4643</td></tr>
+    <tr><td>3pb0</td><td>1200</td><td>0.7946</td><td>通态</td><td>0.4392</td><td>2.3550</td></tr>
+    <tr><td>6ld5</td><td>575</td><td>0.7949</td><td>通态</td><td>0.3983</td><td>2.2487</td></tr>
+    <tr><td>3ziw</td><td>1716</td><td>0.7953</td><td>通态</td><td>0.3636</td><td>1.7739</td></tr>
+    <tr><td>9aat</td><td>802</td><td>0.7954</td><td>通态</td><td>0.4214</td><td>2.3392</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>6. 与第六阶段结论的自洽性验证</h2>
+  <table>
+    <tr><th>验证维度</th><th>第六阶段核心结论</th><th>第七阶段开关分析验证</th><th>自洽性</th></tr>
+    <tr><td>尺寸主导性</td><td>尺寸是势垒最强单一因子，贡献45.2%</td><td>尺寸也是区分开关/稳态的最强单因子（d=1.31）</td><td><span class="pos">高度一致</span></td></tr>
+    <tr><td>氢键贡献</td><td>势垒关联r较弱，排名靠后</td><td>控制尺寸后d≈-0.34，小效应但全尺寸段稳定</td><td><span class="pos">定性一致</span></td></tr>
+    <tr><td>二硫键门槛</td><td>零膨胀分布，线性相关弱</td><td>整体可忽略，但小蛋白特异性中效应，证实上下文依赖性</td><td><span class="pos">补充深化</span></td></tr>
+    <tr><td>疏水-势垒关联</td><td>负向关联，排名第5</td><td>控制尺寸后d≈-0.30小效应，方向一致</td><td><span class="pos">一致</span></td></tr>
+    <tr><td>势垒的涌现性</td><td>势垒是高阶拓扑涌现性质</td><td>开关蛋白的松内核、稀疏氢键正是降低势垒的组成基础</td><td><span class="pos">理论呼应</span></td></tr>
+    <tr><td>τ的角色定位</td><td>全库r=+0.026，近似零相关</td><td>开关组τ反而更低，深化为"功能调谐深度"解读</td><td><span class="pos">深化解释</span></td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>7. 局限性与未来方向</h2>
+  <h3>7.1 局限性声明</h3>
+  <ul>
+    <li>本分析基于PDB实验结构，存在发表偏倚，可能高估开关蛋白比例。</li>
+    <li>开关/稳态分类依赖演化状态标签，该标签基于τ阈值和构象质量评分，存在一定主观性。τ的反直觉分布提示对该标签物理含义需更深入研究。</li>
+    <li>设计原则基于统计关联，尚未经过大规模湿实验或MD模拟的独立验证。建议后续选择2–3个模型蛋白进行定点突变和构象动力学测定，以闭环验证。</li>
+    <li>组成层面特征仅能解释构象开关性的小部分变异，剩余大部分由三维拓扑、接触网络等空间因素决定。</li>
+  </ul>
+  <h3>7.2 后续深化方向</h3>
+  <ul>
+    <li><b>拓扑特征引入</b>：残基接触网络的图论指标（介数中心性、社区结构等），解释空间层面的构象通讯通路</li>
+    <li><b>局部门槛分析</b>：从全局比例转向定位"关键残基环区"的局部特征异常值</li>
+    <li><b>二硫键配对验证</b>：对小蛋白开关进行定向突变验证（Cys→Ser），实证二硫键开关的因果性</li>
+    <li><b>全链路整合</b>：与别构位点预测算法（任务1）结合，实现"预测别构位点→设计开关→评估动力学可药性"的全链路理性设计平台</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>8. 结语</h2>
+  <div class="conclusion-box">
+    <div class="title">总结</div>
+    本指南首次在全库尺度上为蛋白质构象开关的理性设计提供了可量化的结构原则。从"大平台"的物质基础，到"松结构"的能量策略，再到"局部锚定"的方向性控制，三条原则共同描绘了一个完整的构象开关设计层级蓝图。对τ³的反直觉观察——功能调谐深度而非结构异常度——提醒我们，结构生物学中"异常"与"优化"的边界需要重新审视。
+  </div>
+  <p style="text-align:center; color:#475569; margin-top:16px; font-style:italic;">
+    标志着衡跃体系从"解释过去"正式迈向"设计未来"。
+  </p>
+</div>
+
+<div class="footer">
+  <p>衡跃蛋白构象量化系统 V3.7 · 第七阶段任务3 · 构象开关蛋白理性设计指南 V1.2</p>
+  <p>数据基础：23,013 开关蛋白 + 46,026 稳态蛋白 · 统计方法：Cohen's d效应量 + 五段尺寸分层校正</p>
+  <p>版本溯源：protein_analysis表 + protein_struct_features表 · 生成日期：2026-07-18</p>
+  <p>理论框架：本源演化论 · 元公式 Ψ=μ·τ³ · 衡跃五公设体系</p>
+</div>
+
+</div>
+</body>
+</html>

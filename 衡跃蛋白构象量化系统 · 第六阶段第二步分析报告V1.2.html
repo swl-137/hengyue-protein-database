@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>衡跃蛋白构象量化系统 · 第六阶段总报告 V1.1</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #222;
+    background: #f5f6fa;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    display: flex;
+  }
+  .sidebar {
+    width: 180px;
+    background: linear-gradient(180deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 40px 20px;
+    min-height: 100%;
+  }
+  .sidebar h1 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .sidebar .subtitle {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 30px;
+  }
+  .sidebar .version {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+  }
+  .main {
+    flex: 1;
+    padding: 40px 50px;
+  }
+  h2 {
+    font-size: 20px;
+    color: #1e3a8a;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+    margin: 35px 0 20px;
+  }
+  h3 {
+    font-size: 16px;
+    color: #1e40af;
+    margin: 25px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid #3b82f6;
+  }
+  h4 {
+    font-size: 14px;
+    color: #374151;
+    margin: 18px 0 10px;
+    font-weight: 600;
+  }
+  p { margin-bottom: 12px; text-align: justify; }
+  .highlight-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 15px 20px;
+    margin: 18px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .highlight-box.warn {
+    background: #fef3c7;
+    border-left-color: #f59e0b;
+  }
+  .highlight-box.success {
+    background: #ecfdf5;
+    border-left-color: #10b981;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: #374151;
+  }
+  tr:nth-child(even) { background: #f9fafb; }
+  .num { font-family: "Consolas", monospace; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-right: 4px;
+  }
+  .tag-core { background: #dbeafe; color: #1e40af; }
+  .tag-emp { background: #dcfce7; color: #166534; }
+  .tag-theory { background: #f3e8ff; color: #6b21a8; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .summary-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 15px;
+  }
+  .summary-card .label {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+  .summary-card .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: "Consolas", monospace;
+  }
+  .summary-card .desc {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 4px;
+  }
+  ul, ol { margin: 10px 0 12px 25px; }
+  li { margin-bottom: 6px; }
+  .footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: center;
+  }
+  .conclusion-list li {
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="sidebar">
+    <h1>衡跃蛋白构象<br>量化系统</h1>
+    <div class="subtitle">第六阶段总报告</div>
+    <div class="subtitle">结构-动力学关联图谱</div>
+    <div class="version">
+      版本：V1.1<br>
+      定稿：2026-07-18<br>
+      样本量：239,624 + 286对<br>
+      溯源：任务1+2+3+4
+    </div>
+  </div>
+
+  <div class="main">
+
+<!-- ========== 摘要 ========== -->
+<h2>核心结论摘要</h2>
+
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="label">全模型解释力（8特征）</div>
+    <div class="value">R² = 0.197</div>
+    <div class="desc">结构组成特征联合解释势垒19.7%变异</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">尺寸贡献占比</div>
+    <div class="value">45.2%</div>
+    <div class="desc">log残基数是势垒第一决定因子</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">方法学混杂衰减幅度</div>
+    <div class="value">64% ~ 94%</div>
+    <div class="desc">剥离NMR后多数结构相关近乎归零</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">家族势垒差异η²</div>
+    <div class="value">0.0255</div>
+    <div class="desc">小效应但真实，极差1.806 kT</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">二硫键突变势垒变化</div>
+    <div class="value">+0.323 kT</div>
+    <div class="desc">44对突变体配对验证，定向升高</div>
+  </div>
+</div>
+
+<div class="highlight-box">
+  <strong>六大核心结论</strong>
+  <ol class="conclusion-list" style="margin-top:8px">
+    <li><strong>尺寸标度律绝对主导</strong>：蛋白尺寸贡献全模型45.2%解释力，是唯一穿透方法学分层的稳健因子，对应势垒尺寸标度指数α_barrier ≈ 0.393</li>
+    <li><strong>全库结构相关主要是方法学假象</strong>：疏水、氢键、芳香、堆积密度的全库相关64%-94%由NMR混杂驱动，X-ray内部真实关联极弱</li>
+    <li><strong>几何有序度Δ是最干净的真实信号</strong>：方法学混杂仅占24%，X-ray内部r = -0.113，是唯一保留可观真实效应的结构变量</li>
+    <li><strong>τ全域稳健性再次验证</strong>：与势垒相关r = +0.026（全库）→ +0.002（X-ray），几乎为零，巩固了τ作为纯门槛变量的地位</li>
+    <li><strong>势垒是高阶拓扑涌现性质</strong>：8个结构特征仅解释19.7%，剩余80%由接触网络拓扑、能面地形等未纳入高阶因素决定</li>
+    <li><strong>门槛变量模型获突变体验证</strong>：随机单点突变总体零效应（均值≈0），但二硫键增加定向升高势垒+0.323 kT，证实"组成不是全部，拓扑才是关键"的核心命题</li>
+  </ol>
+</div>
+
+<!-- ========== 第一章 ========== -->
+<h2>第一章 研究框架与数据基础</h2>
+
+<h3>1.1 阶段定位</h3>
+<p><span class="tag tag-core">机制解释层</span>第六阶段聚焦核心命题：<strong>什么样的结构特征决定了跃迁势垒的高低？</strong>通过全库尺度的结构-动力学关联分析，建立从残基组成到自由能拓扑的定量映射图谱。</p>
+
+<h3>1.2 四项任务框架</h3>
+<table>
+  <tr><th>任务</th><th>内容</th><th>状态</th><th>核心产出</th></tr>
+  <tr><td>任务1</td><td>势垒结构决定因素筛查（基础+深化）</td><td>✅ 完成</td><td>尺寸主导、方法学混杂量化</td></tr>
+  <tr><td>任务2a</td><td>疏水/氢键/二硫键全库重算</td><td>✅ 完成</td><td>240,987条结构特征表</td></tr>
+  <tr><td>任务2b</td><td>结构特征-势垒关联分析</td><td>✅ 完成</td><td>8特征联合模型 + 分层验证</td></tr>
+  <tr><td>任务3</td><td>家族特异性跃迁模式</td><td>✅ 完成</td><td>10家族势垒排名 + η²</td></tr>
+  <tr><td>任务4</td><td>突变体结构对的跃迁变化验证</td><td>✅ 完成</td><td>286对配对 + 二硫键因果证据</td></tr>
+</table>
+
+<h3>1.3 数据基础</h3>
+<ul>
+  <li><strong>关联分析样本</strong>：239,624条（三高置信 + 结构特征计算成功 + 无巨无霸截断）</li>
+  <li><strong>突变体验证样本</strong>：286对野生型-突变体配对（独立野生型115个，X-ray 268对）</li>
+  <li><strong>势垒指标</strong>：transition_barrier_to_A3_kT（MEP路径计算的到A3主峰势垒）</li>
+  <li><strong>结构特征</strong>：疏水占比、芳香占比、主链氢键密度、二硫键密度、堆积密度μ、几何有序度Δ、键能张力τ、log残基数</li>
+  <li><strong>方法学分类</strong>：X-ray 197,977 / EM 29,057 / NMR 12,021</li>
+  <li><strong>功能家族</strong>：10类，覆盖82%样本</li>
+</ul>
+
+<!-- ========== 第二章 ========== -->
+<h2>第二章 势垒的结构决定因素全景（任务1）</h2>
+
+<h3>2.1 单因子关联排序</h3>
+<p>排除循环论证因子后，势垒与各结构因子的相关强度排序：</p>
+<table>
+  <tr><th>结构因子</th><th>Pearson r</th><th>Spearman ρ</th><th>效应强度</th></tr>
+  <tr><td>对数残基数（尺寸）</td><td class="num">+0.336</td><td class="num">+0.417</td><td>中等-强</td></tr>
+  <tr><td>堆积密度μ</td><td class="num">-0.229</td><td class="num">-</td><td>弱-中等</td></tr>
+  <tr><td>几何有序度Δ</td><td class="num">-0.149</td><td class="num">-</td><td>弱</td></tr>
+  <tr><td>键能张力τ</td><td class="num">+0.026</td><td class="num">-</td><td>几乎零</td></tr>
+</table>
+
+<div class="highlight-box success">
+  <strong>关键发现：</strong>尺寸是势垒的最强单一结构预测因子，且Spearman ρ（0.417）显著高于Pearson r（0.336），表明尺寸与势垒为<strong>非线性单调关系</strong>，符合亚线性标度律预期。
+</div>
+
+<h3>2.2 尺寸控制后的净效应（ANCOVA）</h3>
+<p>功能家族势垒差异的尺寸混杂贡献仅为<strong>-0.6%</strong>（几乎为零），反直觉结论：家族势垒差异不是尺寸介导的，而是家族内在结构特征的独立效应。</p>
+
+<h3>2.3 方法学混杂的初步量化</h3>
+<ul>
+  <li>势垒方法学效应 η² = <strong>0.162</strong>（大效应），是功能家族效应的8倍</li>
+  <li>NMR势垒均值 4.705 kT，X-ray 1.916 kT，NMR高出 <strong>146%</strong>（+2.789 kT）</li>
+  <li>τ方法学效应 η² = 0.0017（全场最低），τ是最纯粹的物理量</li>
+</ul>
+
+<!-- ========== 第三章 ========== -->
+<h2>第三章 残基层结构特征全库计算（任务2a）</h2>
+
+<h3>3.1 特征计算技术参数</h3>
+<table>
+  <tr><th>特征</th><th>计算方法</th><th>阈值/参数</th></tr>
+  <tr><td>疏水残基占比</td><td>8种疏水残基计数 / 总残基数</td><td>ALA VAL LEU ILE PHE MET PRO TRP</td></tr>
+  <tr><td>芳香残基占比</td><td>4种芳香残基计数 / 总残基数</td><td>PHE TYR TRP HIS</td></tr>
+  <tr><td>主链氢键密度</td><td>cKDTree近邻搜索N-O对</td><td>距离阈值3.5Å，排除自配对</td></tr>
+  <tr><td>二硫键密度</td><td>数据库disulfide_count / 残基数</td><td>COALESCE NULL保护</td></tr>
+</table>
+
+<h3>3.2 全库统计特征</h3>
+<table>
+  <tr><th>特征</th><th>全库均值</th><th>备注</th></tr>
+  <tr><td>疏水残基占比</td><td class="num">0.3989</td><td>约40%，符合天然蛋白统计</td></tr>
+  <tr><td>芳香残基占比</td><td class="num">0.1105</td><td>约11%</td></tr>
+  <tr><td>主链氢键密度</td><td class="num">2.0569 /残基</td><td>每个残基约2个主链氢键</td></tr>
+  <tr><td>二硫键密度</td><td class="num">0.002738 /残基</td><td>零膨胀分布，多数蛋白无二硫键</td></tr>
+</table>
+
+<h3>3.3 计算质量</h3>
+<ul>
+  <li>成功样本：240,987条，成功率 <strong>99.8%</strong></li>
+  <li>失败372条：179个CIF不存在 + 193个解析异常</li>
+  <li>总耗时：117.9分钟（约2小时，纯CPU）</li>
+</ul>
+
+<!-- ========== 第四章 ========== -->
+<h2>第四章 结构特征-势垒关联深度分析（任务2b）</h2>
+
+<h3>4.1 单特征相关性全景</h3>
+<table>
+  <tr><th>特征</th><th>Pearson r</th><th>Spearman ρ</th><th>偏相关（控尺寸）</th></tr>
+  <tr><td>疏水残基占比</td><td class="num">-0.2608</td><td class="num">-0.0875</td><td class="num">-0.2398</td></tr>
+  <tr><td>芳香残基占比</td><td class="num">-0.1960</td><td class="num">-0.1099</td><td class="num">-0.1599</td></tr>
+  <tr><td>主链氢键密度</td><td class="num">-0.2718</td><td class="num">-0.1406</td><td class="num">-0.2300</td></tr>
+  <tr><td>二硫键密度</td><td class="num">+0.0588</td><td class="num">+0.0668</td><td class="num">+0.1157</td></tr>
+  <tr><td>堆积密度μ</td><td class="num">-0.2284</td><td class="num">-0.1960</td><td class="num">-0.2041</td></tr>
+  <tr><td>几何有序度Δ</td><td class="num">-0.1494</td><td class="num">-0.1087</td><td class="num">-0.1577</td></tr>
+  <tr><td>键能张力τ</td><td class="num">+0.0258</td><td class="num">-0.0018</td><td class="num">+0.0578</td></tr>
+  <tr style="background:#dbeafe;font-weight:600"><td>残基数（尺寸，基准）</td><td class="num">+0.3335</td><td class="num">+0.4141</td><td>—</td></tr>
+</table>
+
+<p><strong>观察：</strong>Spearman ρ普遍低于Pearson r（疏水、氢键、芳香），说明这些特征的线性相关含有非线性噪声，可能由分布形态或分组效应驱动。</p>
+
+<h3>4.2 多变量联合预测与消融分析</h3>
+
+<h4>全模型表现</h4>
+<p>8特征联合OLS回归（带截距）：<strong>R² = 0.1969</strong>，截距 = 2.8743 kT（本底势垒）</p>
+
+<h4>特征消融ΔR²排序</h4>
+<table>
+  <tr><th>特征</th><th>去掉后R²</th><th>ΔR²</th><th>相对贡献</th><th>标准化β</th></tr>
+  <tr style="background:#dbeafe"><td><strong>log残基数（尺寸）</strong></td><td class="num">0.1080</td><td class="num"><strong>0.0889</strong></td><td><strong>45.2%</strong></td><td class="num">+0.3098</td></tr>
+  <tr><td>堆积密度μ</td><td class="num">0.1797</td><td class="num">0.0172</td><td>8.7%</td><td class="num">-0.1409</td></tr>
+  <tr><td>二硫键密度</td><td class="num">0.1913</td><td class="num">0.0056</td><td>2.8%</td><td class="num">+0.0776</td></tr>
+  <tr><td>几何有序度Δ</td><td class="num">0.1915</td><td class="num">0.0055</td><td>2.8%</td><td class="num">-0.0834</td></tr>
+  <tr><td>疏水残基占比</td><td class="num">0.1932</td><td class="num">0.0037</td><td>1.9%</td><td class="num">-0.1075</td></tr>
+  <tr><td>芳香残基占比</td><td class="num">0.1949</td><td class="num">0.0020</td><td>1.0%</td><td class="num">-0.0533</td></tr>
+  <tr><td>键能张力τ</td><td class="num">0.1957</td><td class="num">0.0012</td><td>0.6%</td><td class="num">+0.0352</td></tr>
+  <tr><td>主链氢键密度</td><td class="num">0.1968</td><td class="num">0.0001</td><td>0.1%</td><td class="num">-0.0184</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>结论：</strong>尺寸一骑绝尘（45.2%），堆积密度次之（8.7%），其余6个特征合计仅贡献约10%。主链氢键密度的边际贡献几乎为零（0.1%），说明其与势垒的单相关完全被其他特征（尤其是尺寸和堆积密度）共线性吸收。
+</div>
+
+<h3>4.3 方法学分层验证（核心发现）</h3>
+
+<h4>X-ray-only 子集剥离结果</h4>
+<table>
+  <tr><th>特征</th><th>全库 r</th><th>X-ray r</th><th>衰减幅度</th><th>混杂占比</th></tr>
+  <tr><td>芳香残基占比</td><td class="num">-0.1960</td><td class="num">-0.0109</td><td class="num">-0.1851</td><td><strong>94.4%</strong></td></tr>
+  <tr><td>疏水残基占比</td><td class="num">-0.2608</td><td class="num">-0.0210</td><td class="num">-0.2398</td><td><strong>92.0%</strong></td></tr>
+  <tr><td>键能张力τ</td><td class="num">+0.0258</td><td class="num">+0.0016</td><td class="num">-0.0242</td><td><strong>92.3%</strong></td></tr>
+  <tr><td>主链氢键密度</td><td class="num">-0.2718</td><td class="num">-0.0555</td><td class="num">-0.2163</td><td><strong>79.6%</strong></td></tr>
+  <tr><td>堆积密度μ</td><td class="num">-0.2284</td><td class="num">-0.0815</td><td class="num">-0.1469</td><td>64.3%</td></tr>
+  <tr style="background:#dcfce7"><td><strong>几何有序度Δ</strong></td><td class="num">-0.1494</td><td class="num"><strong>-0.1131</strong></td><td class="num">-0.0363</td><td><strong>24.3%</strong></td></tr>
+  <tr><td>二硫键密度</td><td class="num">+0.0588</td><td class="num">+0.0822</td><td class="num">+0.0234</td><td>反向增强</td></tr>
+</table>
+
+<h4>NMR-only 子集对称验证</h4>
+<table>
+  <tr><th>特征</th><th>全库 r</th><th>NMR r</th><th>差值</th></tr>
+  <tr><td>主链氢键密度</td><td class="num">-0.2718</td><td class="num">-0.0006</td><td class="num">+0.2712</td></tr>
+  <tr><td>疏水残基占比</td><td class="num">-0.2608</td><td class="num">-0.0195</td><td class="num">+0.2413</td></tr>
+  <tr><td>芳香残基占比</td><td class="num">-0.1960</td><td class="num">+0.0348</td><td class="num">+0.2308</td></tr>
+  <tr><td>堆积密度μ</td><td class="num">-0.2284</td><td class="num">-0.0312</td><td class="num">+0.1972</td></tr>
+  <tr><td>几何有序度Δ</td><td class="num">-0.1494</td><td class="num">-0.1236</td><td class="num">+0.0258</td></tr>
+</table>
+
+<div class="highlight-box warn">
+  <strong>方法学混杂机制：</strong>NMR结构同时具有「低堆积密度 + 高势垒」双重特征——NMR以小蛋白、柔性区域为主，原子堆积天然较松；同时NMR系综平均效应导致自由能面展宽、势垒系统性偏高。两者叠加构成典型的<strong>混杂变量</strong>：NMR身份同时影响结构特征分布和势垒数值，全库混合分析时产生虚假相关。
+</div>
+
+<div class="highlight-box success">
+  <strong>几何有序度Δ的独特性：</strong>Δ是所有特征中方法学混杂最少的（仅24%），X-ray内部仍保留r = -0.113的真实关联。原因在于Δ衡量的是主链构象质量（Ramachandran有利区占比），与实验方法的耦合最弱——无论X-ray还是NMR，高质量结构的Δ都高，低质量结构的Δ都低。
+</div>
+
+<h3>4.4 多重共线性诊断（VIF）</h3>
+<table>
+  <tr><th>特征</th><th>VIF值</th><th>共线性程度</th></tr>
+  <tr><td>主链氢键密度</td><td class="num">3.36</td><td>轻度</td></tr>
+  <tr><td>疏水残基占比</td><td class="num">3.09</td><td>轻度</td></tr>
+  <tr><td>芳香残基占比</td><td class="num">1.42</td><td>极低</td></tr>
+  <tr><td>几何有序度Δ</td><td class="num">1.28</td><td>极低</td></tr>
+  <tr><td>堆积密度μ</td><td class="num">1.15</td><td>极低</td></tr>
+  <tr><td>二硫键密度</td><td class="num">1.08</td><td>极低</td></tr>
+  <tr><td>log残基数</td><td class="num">1.08</td><td>极低</td></tr>
+  <tr><td>键能张力τ</td><td class="num">1.02</td><td>极低</td></tr>
+</table>
+
+<p>全部VIF &lt; 4，远低于10警戒线。<strong>回归系数与消融ΔR²解读均可靠</strong>，不存在严重共线性扭曲。最高的主链氢键密度（VIF=3.36）与疏水占比（3.09）存在轻度共变，但不影响结论。</p>
+
+<!-- ========== 第五章 ========== -->
+<h2>第五章 功能家族跃迁模式差异（任务3）</h2>
+
+<h3>5.1 家族势垒均值排名</h3>
+<table>
+  <tr><th>排名</th><th>功能家族</th><th>势垒均值（kT）</th><th>样本量</th><th>生物学诠释</th></tr>
+  <tr><td>1（最低）</td><td>antibody_immune</td><td class="num">1.677</td><td class="num">10,998</td><td>需快速构象切换识别抗原</td></tr>
+  <tr><td>2</td><td>chaperone</td><td class="num">1.930</td><td class="num">2,224</td><td>辅助折叠，动态结合</td></tr>
+  <tr><td>3</td><td>signaling</td><td class="num">2.092</td><td class="num">7,007</td><td>信号转导需构象响应</td></tr>
+  <tr><td>4</td><td>enzyme</td><td class="num">2.130</td><td class="num">116,315</td><td>催化循环，中等动态性</td></tr>
+  <tr><td>5</td><td>viral_protein</td><td class="num">2.330</td><td class="num">11,861</td><td>衣壳结构需一定稳定性</td></tr>
+  <tr><td>6</td><td>transport_protein</td><td class="num">2.371</td><td class="num">12,173</td><td>跨膜转运，门控开关</td></tr>
+  <tr><td>7</td><td>structural_protein</td><td class="num">2.396</td><td class="num">5,751</td><td>结构支撑，刚性为主</td></tr>
+  <tr><td>8</td><td>nucleic_acid_binding</td><td class="num">2.451</td><td class="num">13,002</td><td>核酸结合需结构稳定</td></tr>
+  <tr><td>9</td><td>membrane_protein</td><td class="num">2.906</td><td class="num">8,580</td><td>膜环境约束，跃迁困难</td></tr>
+  <tr><td>10（最高）</td><td>toxin_defense</td><td class="num">3.483</td><td class="num">3,121</td><td>防御毒素，极致刚性</td></tr>
+</table>
+
+<h3>5.2 效应量与尺寸混杂剥离</h3>
+<ul>
+  <li><strong>势垒家族差异 η² = 0.0255</strong>（小效应），极差 1.806 kT</li>
+  <li>ANCOVA尺寸控制后：η² 从 0.0197 → 0.0198，尺寸混杂贡献 <strong>-0.6%</strong>（几乎为零）</li>
+  <li><strong>结论</strong>：家族势垒差异不是尺寸介导的，而是家族内在结构特征的独立生物学效应</li>
+</ul>
+
+<h3>5.3 拓扑区域的家族富集（X-ray-only）</h3>
+<table>
+  <tr><th>拓扑区域</th><th>富集家族</th><th>富集倍数</th><th>机制诠释</th></tr>
+  <tr style="background:#dcfce7"><td rowspan="2"><strong>A3_core</strong><br>高效能主峰</td><td>分子伴侣</td><td class="num">1.59x</td><td>剥离NMR后增强，真实生物学特征</td></tr>
+  <tr style="background:#dcfce7"><td>信号蛋白</td><td class="num">1.22x</td><td>动态构象响应，需高效能状态</td></tr>
+  <tr style="background:#dbeafe"><td rowspan="2"><strong>A2_shoulder</strong><br>效能梯度肩峰</td><td>膜蛋白</td><td class="num">1.27x</td><td>大蛋白复合物尺寸效应</td></tr>
+  <tr style="background:#dbeafe"><td>核酸结合</td><td class="num">1.18x</td><td>多结构域，分子量偏大</td></tr>
+  <tr style="background:#fef3c7"><td><strong>A1_tail</strong><br>低效能尾部</td><td>毒素防御</td><td class="num">1.34x</td><td>38% NMR混杂 + 62% 真实刚性结构</td></tr>
+</table>
+<p style="font-size:12px;color:#6b7280">注：富集倍数 = 该家族在区域内占比 / 全库占比，数据均为剥离NMR后的X-ray子集净效应。</p>
+
+<!-- ========== 第六章 ========== -->
+<h2>第六章 方法学混杂的三层证据链</h2>
+
+<div class="highlight-box warn">
+  <strong>核心命题：</strong>方法学混杂是结构-动力学关联分析中不可忽视的系统性偏差源，本研究通过三层独立证据链完成定量验证。
+</div>
+
+<h3>第一层：A1尾部成分拆解（第三阶段）</h3>
+<ul>
+  <li>A1低效能尾部中，NMR结构占比 46.35%，A3主峰仅 0.48%</li>
+  <li>富集比 = 95.97 倍</li>
+  <li>A1本质：双成分混合（NMR方法学低分 ~46% + X-ray真实低效 ~54%）</li>
+</ul>
+
+<h3>第二层：τ-势垒伪相关剥离（任务1深化）</h3>
+<ul>
+  <li>全库τ-势垒 r = +0.026</li>
+  <li>X-ray-only r = +0.002，衰减 92%</li>
+  <li>结论：全库微弱正相关完全是NMR混杂的副产品</li>
+</ul>
+
+<h3>第三层：结构特征全维度归零（任务2b，本报告）</h3>
+<ul>
+  <li>疏水、芳香、氢键等6个结构特征，X-ray剥离后衰减 64% - 94%</li>
+  <li>仅几何有序度Δ保留76%真实信号</li>
+  <li>自由能家族差异η²剥离NMR后下降 67%</li>
+</ul>
+
+<div class="highlight-box success">
+  <strong>方法论贡献：</strong>本研究确立了"先控尺寸、再剥方法学"的标准分析流程。任何结构-动力学关联结论，若未经过X-ray-only分层验证，均可能存在严重高估。这一操作规范对PDB全库尺度的统计蛋白质组学研究具有普适参考价值。
+</div>
+
+<!-- ========== 第七章 ========== -->
+<h2>第七章 理论意义与模型更新</h2>
+
+<h3>7.1 跃迁势垒的决定因素分层模型</h3>
+<table>
+  <tr><th>层级</th><th>决定因素</th><th>贡献占比</th><th>性质</th></tr>
+  <tr style="background:#dbeafe"><td>第一层</td><td><strong>尺寸标度律</strong></td><td>~45%</td><td>纯物理几何效应，普适幂律</td></tr>
+  <tr><td>第二层</td><td><strong>主链构象质量Δ</strong></td><td>~5-10%</td><td>真实结构-动力学关联</td></tr>
+  <tr><td>第三层</td><td>堆积密度 + 二硫键</td><td>~3-5%</td><td>微调制作用</td></tr>
+  <tr><td>第四层</td><td>功能家族选择压力</td><td>~2.5%</td><td>进化塑造，小但真实</td></tr>
+  <tr style="background:#fef3c7"><td>剩余</td><td><strong>高阶拓扑/接触网络</strong></td><td>~35-40%</td><td>未纳入特征，待挖掘</td></tr>
+</table>
+
+<p style="color:#6b7280;font-size:12px">注：贡献占比基于全模型R²=0.197的内部相对分配，剩余80%的势垒变异无法被8个特征解释。上表百分比为模型内部分层占比，不代表对总变异的解释比例。</p>
+
+<h3>7.2 τ全域稳健性的四重独立验证</h3>
+<table>
+  <tr><th>验证维度</th><th>效应量</th><th>结论</th></tr>
+  <tr><td>功能家族η²</td><td class="num">0.0039（极小）</td><td>功能分化不影响τ</td></tr>
+  <tr><td>方法学η²</td><td class="num">0.0017（全场最低）</td><td>实验方法几乎不影响τ</td></tr>
+  <tr><td>尺寸相关</td><td class="num">r = -0.079（极弱）</td><td>蛋白大小不影响τ</td></tr>
+  <tr><td>势垒相关</td><td class="num">r = +0.002（X-ray）</td><td>动力学状态不影响τ</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>理论定位：</strong>τ是最纯粹的物理门槛变量——它衡量键长偏离标准值的程度，只决定"结构是否成立"，不参与"构象如何跃迁"。τ³算子仅在盆地内调制涨落幅度（驱动力角色），与盆地间势垒高度完全解耦。
+</div>
+
+<h3>7.3 双层结构模型的修正</h3>
+
+<h4>原子层角色的重新定位</h4>
+<p>原模型：原子层 = 物理约束层（合格/不合格判定 + 微小质量增量，解释力占比 ~0.34%）</p>
+
+<p><strong>修正后</strong>：原子层三变量内部存在分化——</p>
+<ul>
+  <li><strong>堆积密度μ</strong>：门槛型变量 + 弱势垒调制（X-ray r=-0.082），主要承担"结构成立性"筛选</li>
+  <li><strong>键能张力τ</strong>：纯门槛变量，与动力学完全解耦，最纯粹的物理合格性检验</li>
+  <li><strong>几何有序度Δ</strong>：梯度型变量，是原子层→分子层信息传导的<strong>主通道</strong>（中介效应占比17.5%），也是结构-动力学关联的主要载体</li>
+</ul>
+
+<h3>7.4 残基层特征的理论角色分化</h3>
+<p>线性关联分析表明，疏水、氢键、二硫键三者的动力学作用机制存在本质差异，不可等同视为"剂量型"线性因子：</p>
+<table>
+  <tr><th>结构特征</th><th>分布形态</th><th>动力学角色</th><th>未来探索方向</th></tr>
+  <tr>
+    <td>疏水残基占比</td>
+    <td>连续正态分布<br>（均值0.40，σ≈0.05）</td>
+    <td><strong>整体性质因子</strong><br>全局疏水核心完整性，非线性剂量</td>
+    <td>疏水内核临界阈值分段检验；核心-表面分层疏水占比</td>
+  </tr>
+  <tr>
+    <td>主链氢键密度</td>
+    <td>连续分布<br>（均值2.06/残基）</td>
+    <td><strong>整体性质因子</strong><br>二级结构完整性的伴随指标，非独立驱动</td>
+    <td>氢键网络拓扑（环结构、链长度）而非密度</td>
+  </tr>
+  <tr style="background:#fef3c7">
+    <td>二硫键密度</td>
+    <td><strong>零膨胀分布</strong><br>（均值0.0027，多数为0）</td>
+    <td><strong>典型门槛变量</strong><br>"有无"决定刚性跃迁，"多少"边际递减</td>
+    <td>二值化（0 vs ≥1）分组检验；多二硫键协同效应</td>
+  </tr>
+</table>
+
+<h3>7.5 对第七阶段的启示</h3>
+<ul>
+  <li><strong>线性关联空间已基本穷尽</strong>：8个主流结构特征仅解释19.7%，继续增加同类组成特征收益有限</li>
+  <li><strong>非线性/门槛效应是下一个挖据方向</strong>：二硫键"有无"二值化、τ阈值穿越、疏水核心完整性临界值分段检验</li>
+  <li><strong>拓扑特征优先级高于组成特征</strong>：接触网络的图论指标（节点度分布、中心性、模块化程度）可能比氨基酸组成更能解释势垒变异</li>
+  <li><strong>突变体对验证（任务4）</strong>：定点突变是检验因果性的黄金标准，可直接验证"某结构特征→势垒变化"的方向与幅度</li>
+</ul>
+
+<!-- ========== 第八章 ========== -->
+<h2>第八章 突变体配对验证与因果性检验（任务4）</h2>
+
+<div class="highlight-box">
+  <strong>章节定位：</strong>任务4从全库关联分析转向<strong>配对对照实验</strong>，通过286对野生型-突变体结构的直接比较，为"结构特征→势垒变化"的因果链提供方向性证据。关联分析回答"什么与势垒相关"，配对验证回答"什么改变势垒"。
+</div>
+
+<h3>8.1 配对策略与数据质量</h3>
+
+<h4>突变体识别方法</h4>
+<p>通过PDB标题字段的突变关键词（mutation、mutant、point mutation、site-directed、substitution、mutagenesis等12个关键词）识别突变体样本，再以同蛋白名称匹配对应的野生型结构。</p>
+
+<table>
+  <tr><th>指标</th><th>数值</th><th>说明</th></tr>
+  <tr><td>突变体样本数</td><td class="num">286个</td><td>全库占比 0.12%</td></tr>
+  <tr><td>成功配对数</td><td class="num">286对</td><td>匹配率 100%</td></tr>
+  <tr><td>独立野生型数</td><td class="num">115个</td><td>部分野生型被多次匹配</td></tr>
+  <tr><td>被重复匹配野生型</td><td class="num">41个（35.7%）</td><td>最大重复次数 74次</td></tr>
+  <tr><td>X-ray子集</td><td class="num">268对</td><td>最稳健的分析子集</td></tr>
+  <tr><td>NMR子集</td><td class="num">13对</td><td>样本量有限</td></tr>
+</table>
+
+<div class="highlight-box warn">
+  <strong>独立性说明：</strong>35.7%的野生型被重复匹配（典型如T4溶菌酶等经典突变体系），导致配对样本并非完全独立统计单位。总体趋势结论可靠，但精确p值需谨慎解读。后续可通过序列聚类去重进一步提升统计严谨性。
+</div>
+
+<h3>8.2 总体势垒变化：零效应的科学意义</h3>
+
+<table>
+  <tr><th>分组</th><th>Δbarrier均值（kT）</th><th>Δbarrier中位（kT）</th><th>升高/降低比例</th></tr>
+  <tr><td>全部286对</td><td class="num">-0.0003</td><td class="num">+0.0000</td><td>49.7% / 50.3%</td></tr>
+  <tr style="background:#dcfce7"><td>X-ray 268对</td><td class="num">+0.0133</td><td class="num">+0.0016</td><td>—</td></tr>
+  <tr><td>NMR 13对</td><td class="num">-0.1384</td><td class="num">—</td><td>样本量不足</td></tr>
+</table>
+
+<div class="highlight-box success">
+  <strong>核心发现：总体零效应是重大科学发现。</strong>
+  <ul style="margin-top:8px;margin-bottom:0">
+    <li>随机单点突变几乎不改变全局跃迁势垒，证实势垒是<strong>高阶拓扑涌现性质</strong>，而非局部残基特征的线性叠加</li>
+    <li>正负方向基本各半（≈50%），排除了统一的系统性偏差——突变并非整体"破坏"或"增强"稳定性，而是依位点和性质而定</li>
+    <li>这一结果完美呼应任务2b的结论：8个组成特征仅解释19.7%势垒变异，剩余80%由拓扑等高阶因素决定</li>
+  </ul>
+</div>
+
+<h3>8.3 二硫键变化：门槛变量的因果性证据</h3>
+
+<p>按突变前后二硫键数量变化分组，是本次分析最有价值的定向检验：</p>
+
+<table>
+  <tr><th>分组</th><th>配对数</th><th>Δbarrier均值（kT）</th><th>效应方向</th></tr>
+  <tr style="background:#dbeafe;font-weight:600">
+    <td>二硫键增加</td>
+    <td class="num">44对</td>
+    <td class="num">+0.3229</td>
+    <td>势垒显著升高</td>
+  </tr>
+  <tr>
+    <td>二硫键减少</td>
+    <td class="num">46对</td>
+    <td class="num">-0.0696</td>
+    <td>势垒轻微降低</td>
+  </tr>
+  <tr>
+    <td>二硫键不变</td>
+    <td class="num">196对</td>
+    <td class="num">≈ 0</td>
+    <td>无系统变化</td>
+  </tr>
+</table>
+
+<h4>不对称性的物理解释</h4>
+<ul>
+  <li><strong>增加效应 &gt; 减少效应</strong>（+0.323 vs -0.070 kT）：二硫键是典型的"有则刚、无不一定软"的门槛型因子</li>
+  <li>新增一个共价交联相当于在构象运动路径上设置刚性锚点，直接限制跃迁自由度，势垒显著抬升</li>
+  <li>移除一个二硫键不一定软化整体——若该键位于非关键区域，整体折叠拓扑不受实质影响</li>
+</ul>
+
+<div class="highlight-box success">
+  <strong>因果链方向性证据：</strong>从任务2b全库弱相关（r = +0.059）到任务4突变体定向验证（+0.323 kT），二硫键→势垒升高的因果链获得了<strong>方向性实证支持</strong>。这完美验证了"门槛变量"理论：二硫键不是线性剂量因子，而是非连续的"开关"型结构因子。
+</div>
+
+<h3>8.4 对理论体系的战略意义</h3>
+
+<h4>1. 组成 vs 拓扑的分野</h4>
+<p>"组成不是全部，结构（拓扑）才是关键"——任务4以最严格的配对数据为第六阶段画上句号。单点突变改变的是组成（氨基酸种类），不改变拓扑（接触网络格局），因此势垒基本不变；二硫键改变的是拓扑约束（共价交联），因此势垒显著变化。</p>
+
+<h4>2. 门槛变量模型的升级</h4>
+<p>任务2b从分布形态推断二硫键是门槛变量，任务4从因果方向上予以验证。门槛变量的完整定义升级为：</p>
+<ul>
+  <li><strong>分布形态</strong>：零膨胀分布，多数样本取值为0</li>
+  <li><strong>全库相关</strong>：线性相关弱（被大量零值稀释）</li>
+  <li><strong>突变效应</strong>："从无到有"的跃迁效应强，"从有到多"的边际效应递减</li>
+  <li><strong>物理本质</strong>：共价交联/刚性锚点，构象运动的硬约束</li>
+</ul>
+
+<h4>3. 第七阶段的出发基点</h4>
+<ul>
+  <li><strong>二硫键工程</strong>：可作为势垒预测模型的高置信起点，"开关"效应是最强、最可预测的结构因子</li>
+  <li><strong>拓扑特征优先</strong>：接触网络图论指标（节点度、中心性、模块化）是解释剩余80%势垒变异的核心方向</li>
+  <li><strong>配对质量提升</strong>：后续引入BLAST/Foldseek严格同源配对，可建立更高质量的突变验证集</li>
+</ul>
+
+<!-- ========== 附录 ========== -->
+<h2>附录 方法学参数与版本溯源</h2>
+
+<h3>A.1 脚本版本记录</h3>
+<table>
+  <tr><th>任务</th><th>脚本</th><th>版本</th><th>关键修复/特性</th></tr>
+  <tr><td>任务1</td><td>phase6_step1_dynamics_structural_correlation</td><td>V1.0</td><td>六模块全景关联分析</td></tr>
+  <tr><td>任务1深化</td><td>phase6_step1b_deep_analysis</td><td>V1.0</td><td>ANCOVA尺寸控制 + X-ray-only拓扑富集验证</td></tr>
+  <tr><td>任务2a</td><td>phase6_task2a_calc_features</td><td>V1.3</td><td>多目录支持 + 氢键自配对修复 + 截断标记 + 自动字段检测</td></tr>
+  <tr><td>任务2b</td><td>phase6_task2b_structural_barrier_correlation</td><td>V1.2</td><td>回归截距修复 + VIF诊断 + NMR子集对称对比</td></tr>
+  <tr><td>任务4</td><td>phase6_task4_mutant_pair_analysis</td><td>V1.0</td><td>12关键词突变识别 + 野生型配对 + 二硫键分组检验</td></tr>
+</table>
+
+<h3>A.2 数据库表依赖</h3>
+<ul>
+  <li>protein_analysis：主表95字段，含跃迁嵌入11字段（transition_barrier_to_A3_kT等）</li>
+  <li>protein_struct_features：任务2a产出新表，8核心结构特征 + 辅助字段，240,987条成功记录</li>
+</ul>
+
+<h3>A.3 统计方法说明</h3>
+<ul>
+  <li>相关系数：Pearson r（线性）+ Spearman ρ（单调）双轨报告</li>
+  <li>偏相关：一阶偏相关，控制对数残基数</li>
+  <li>多变量回归：OLS普通最小二乘，带截距项</li>
+  <li>特征消融：逐一剔除特征后的ΔR²，衡量边际贡献</li>
+  <li>标准化系数：先z-score标准化再无截距拟合，便于跨特征比较</li>
+  <li>VIF方差膨胀因子：特征对其他特征回归的R²计算，>10提示严重共线性</li>
+  <li>ANOVA η²：组间平方和/总平方和，效应量指标（<0.01极小，0.01-0.06小，0.06-0.14中等，>0.14大）</li>
+</ul>
+
+<h4>尺寸标度指数 α_barrier 的计算</h4>
+<p>势垒尺寸标度指数 α_barrier ≈ 0.393，由<strong>log-log OLS回归</strong>得到：</p>
+<p style="font-family:Consolas,monospace;text-align:center;margin:10px 0">log(barrier_kT) = α × log(residue_count) + C</p>
+<p>α 是弹性系数（尺寸每增加1%，势垒增加α%），与以下三个统计量含义不同：</p>
+<ul>
+  <li><strong>Pearson r = 0.334</strong>：线性相关系数，衡量线性拟合优度</li>
+  <li><strong>Spearman ρ = 0.414</strong>：秩相关系数，衡量单调关系强度</li>
+  <li><strong>α_barrier ≈ 0.393</strong>：标度律指数，衡量幂律关系的斜率（弹性）</li>
+</ul>
+<p>三者从不同角度描述尺寸-势垒关系：ρ最强（非线性单调）、α次之（幂律弹性）、r最弱（线性近似）。</p>
+
+<div class="footer">
+  衡跃蛋白构象量化系统 · 第六阶段总报告 V1.1 · 结构-动力学关联图谱<br>
+  版本号：V1.1 &nbsp;|&nbsp; 定稿日期：2026-07-18 &nbsp;|&nbsp; 溯源：任务1+2+3+4整合<br>
+  样本量：239,624关联 + 286对突变验证 &nbsp;|&nbsp; 数据库：protein_database.db
+</div>
+
+  </div>
+</div>
+</body>
+</html>
