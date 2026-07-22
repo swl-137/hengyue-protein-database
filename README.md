@@ -61,7 +61,6 @@ pip install numpy scipy scikit-learn pandas matplotlib
 |:---|:---|:---|
 | [主论文](paper/Shi_2026_PDB_systematic_bias.pdf) | Systematic methodological bias drives 64–94% of structure–dynamics correlations · 正文+3表 | ~350 KB |
 | [补充材料](paper/Shi_2026_PDB_methodological_bias.pdf) | 5张完整统计表 · 分层统计 · 多元回归诊断 · EM子集分析 | ~200 KB |
-| [技术白皮书](docs/Hengyue_Technical_White_Paper.pdf) | 算法原理 · 系统架构 · 参数定义 | ~1.2 MB |
 
 > 建议主论文与补充材料配合阅读，全部统计数据可通过仓库脚本复现。
 
